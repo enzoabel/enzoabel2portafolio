@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <button id="toggleTheme">🌙</button>
+
+  <header id="inicio">
+<div class="banner">
+  <h1 class="titulo-principal interactivo">Mi Portafolio Personal pretti asf</h1>
+  <p class="subtitulo-animado">que onda turrito bienvenido a la pagina con mas aura de tu vida</p>
+  <p class="visitas-animadas">Visitas totales: <span id="contadorVisitas">19</span></p>
+</div>
+  </header>
+
+  <div class="btn-inicio-container">
+    <button onclick="scrollToTop()" class="btn-inicio">⬆ Ir al inicio</button>
+  </div>
+
+  <nav>
+    <button onclick="mostrarSeccion('sobreMi')">Sobre mí</button>
+    <button onclick="mostrarSeccion('conocimientos')">Lo que sé hacer</button>
+    <button onclick="mostrarSeccion('contacto')">Contacto</button>
+  </nav>
+
+  <div id="sobreMi" class="section active">
+    <h2>Sobre mí</h2>
+    <div id="contenidoSobreMi"></div>
+
+    <div class="imagenes-sobre-mi">
+      <div class="imagen-container">
+        <img src="img/Foto1.jpg" alt="Foto de perfil 1">
+      </div>
+      <div class="imagen-container">
+        <img src="img/Foto2.jpg" alt="Foto de perfil 2">
+      </div>
+    </div>
+  </div>
+
+  <div id="conocimientos" class="section">
+    <h2>Lo que sé hacer</h2>
+    <div id="contenedorConocimientosFlex">
+      <div class="imagen-conocimientos-container">
+        <img src="img/Foto3.jpg" alt="foto hacker" class="imagen-conocimientos">
+      </div>
+      <div id="listaConocimientos"></div>
+    </div>
+  </div>
+
+ <div id="contacto" class="section">
+  <h2>Contacto</h2>
+
+  <div class="imagen-conocimientos-container">
+    <img src="img/Foto4.jpg" alt="imagen de contacto" class="imagen-conocimientos">
+  </div>
+
+  <div id="listaContacto"></div>
+</div>
+
+
+  <button id="btnAbrirFormulario" class="btn-contacto-flotante">Contáctame</button>
+
+  <div id="contenedorFormulario" class="formulario-contenedor oculto">
+    <form id="formulario-contacto" class="mi-formulario">
+      <h2>Contáctame</h2>
+
+      <div class="grupo-control">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" />
+        <div class="mensaje-error" id="error-nombre"></div>
+      </div>
+
+      <div class="grupo-control">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" autocomplete="email" />
+        <div class="mensaje-error" id="error-email"></div>
+      </div>
+
+      <div class="grupo-control">
+        <label for="mensaje">Mensaje/Motivo:</label>
+        <textarea id="mensaje" name="mensaje" rows="4" maxlength="200"></textarea>
+        <span id="contador-caracteres">200 caracteres restantes</span>
+        <div class="mensaje-error" id="error-mensaje"></div>
+      </div>
+
+      <button type="submit">Enviar Mensaje</button>
+    </form>
+  </div>
+
+  <div id="popupConfirmacion" class="popup-fondo oculto-popup">
+    <div class="popup-contenido">
+      <h3>¡Mensaje Enviado con Éxito!</h3>
+      <p>Gracias por contactarme, Santino. Te responderé lo antes posible.</p>
+      <button id="btnCerrarPopup">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    function mostrarSeccion(id) {
+      const secciones = document.querySelectorAll('.section');
+      secciones.forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+  <script src="js/ModoOscuro.js"></script>
+</body>
+</html>

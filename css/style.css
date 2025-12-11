@@ -1,0 +1,448 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url("https://images.genius.com/0e1fee9b296894a6b1f92edd608fb1d6.1000x1000x1.png") no-repeat center center fixed;
+  background-size: cover;
+  color: #222;
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+}
+
+body.dark {
+  background: url("https://plus.unsplash.com/premium_photo-1701590725721-add548ecdf61?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0") no-repeat center center fixed;
+  background-size: cover;
+  color: #f5f5f5;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: -1;
+  transition: background 0.3s;
+}
+
+body.dark::before {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Botón modo oscuro */
+#toggleTheme {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #ddd;
+  transition: background 0.3s, transform 0.15s;
+  z-index: 9999;
+}
+
+#toggleTheme:hover {
+  transform: translateY(-1px);
+}
+
+body.dark #toggleTheme {
+  background: #444;
+  color: #fff;
+}
+
+/* Header */
+header {
+  background-color: #00aeff96;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+}
+
+/* Navegación */
+nav {
+  text-align: center;
+  background-color: #58a7f7;
+  padding: 10px;
+}
+
+nav button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  background-color: #ecf0f1;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+nav button:hover {
+  background-color: #bdc3c7;
+}
+
+/* Secciones */
+.section {
+  display: none;
+  padding: 20px;
+  background-color: rgba(55, 212, 240, 0.86);
+  margin: 20px auto;
+  max-width: 800px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.section.active {
+  display: block;
+}
+
+/* Botón Ir al inicio */
+.btn-inicio {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #00aeff, #58a7f7);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-inicio:hover {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  transform: translateY(-2px);
+}
+
+/* Formulario flotante */
+.formulario-contenedor {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  z-index: 1000;
+  padding: 10px;
+  transform: translateY(-50%);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+
+.formulario-contenedor.oculto {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-60%);
+}
+
+.mi-formulario {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #ccc;
+  padding: 12px;
+  border-radius: 8px;
+  width: 180px;
+  max-height: 360px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: #333;
+}
+
+/* Inputs */
+.grupo-control input,
+.grupo-control textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+/* Botón Contáctame */
+.btn-contacto-flotante {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2000;
+  padding: 15px 25px;
+  background-color: #27bbff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s;
+}
+
+.btn-contacto-flotante:hover {
+  background-color: #1a9cd8;
+}
+
+/* Popup */
+.popup-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.popup-contenido {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 300px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  color: #333;
+}
+
+.oculto-popup {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#btnCerrarPopup {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #00aeff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#btnCerrarPopup:hover {
+  background-color: #007bb5;
+}
+
+/* Sección Sobre mí */
+#sobreMi {
+  max-width: 90%;
+  min-height: 500px;
+}
+
+#contenidoSobreMi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.imagenes-sobre-mi {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.imagen-container {
+  flex: 1;
+  max-width: 48%;
+  min-width: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+}
+
+.imagen-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* --- Ajuste de Foto1 para mostrar más la parte superior --- */
+.imagenes-sobre-mi .imagen-container:nth-child(1) img {
+  object-fit: cover;
+  max-height: 400px;
+  object-position: center top;
+}
+
+/* --- Animaciones generales --- */
+/* --- Animaciones dinámicas de imágenes --- */
+.animar {
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animar.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Efecto de aparición inicial */
+@keyframes aparecerSuave {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+img.cargar {
+  animation: aparecerSuave 1s ease forwards;
+}
+
+/* Efecto de hover dinámico */
+.imagen-container img:hover,
+.imagen-conocimientos:hover {
+  transform: scale(1.05) rotate(0.3deg);
+  filter: brightness(1.05);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Parallax suave al scrollear (JS lo manipula con transform) */
+.parallax-activo {
+  will-change: transform;
+  transition: transform 0.2s ease-out;
+}
+
+
+/* Conocimientos */
+#contenedorConocimientosFlex {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+  padding: 20px;
+}
+
+.imagen-conocimientos-container {
+  width: 80%;
+  max-width: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.imagen-conocimientos {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .imagen-container {
+    height: auto;
+    max-width: 100%;
+  }
+}
+/* --- TÍTULO INTERACTIVO --- */
+.titulo-principal {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-top: 40px;
+  background: linear-gradient(90deg, #ff007f, #7f00ff, #00ffff);
+  background-size: 300%;
+ background-clip: text;
+-webkit-background-clip: text; /* para Safari / Chrome */
+color: transparent;
+-webkit-text-fill-color: transparent; /* para compatibilidad */
+
+  animation: gradienteMovimiento 6s ease infinite;
+  cursor: pointer;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Efecto de hover dinámico */
+.titulo-principal:hover {
+  transform: scale(1.08) rotate(-1deg);
+  text-shadow: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3);
+}
+
+/* Gradiente animado */
+@keyframes gradienteMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Efecto de aparición al cargar */
+.titulo-principal.cargar {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: aparecerTitulo 1.2s ease forwards;
+}
+
+@keyframes aparecerTitulo {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* --- Subtítulo animado --- */
+.subtitulo-animado {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #00ffff, #ff007f, #7f00ff);
+  background-size: 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gradienteMovimiento 6s ease infinite;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecerTexto 1.5s ease forwards 0.3s;
+}
+
+/* --- Texto de visitas animado --- */
+.visitas-animadas {
+  text-align: center;
+  font-size: 1rem;
+  color: #ffffff;
+  margin-top: 5px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecerTexto 1.5s ease forwards 0.6s;
+}
+
+/* --- Reutilizamos el gradiente animado del título --- */
+@keyframes gradienteMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Aparición suave --- */
+@keyframes aparecerTexto {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 255, 0.219); /* más transparente */
+  z-index: -1;
+}
